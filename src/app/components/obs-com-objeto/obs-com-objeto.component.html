@@ -1,0 +1,15 @@
+<h3>Subscribe manual</h3>
+
+<p>{{ user.name }}</p>
+<p>{{ user.email }}</p>
+<p>{{ user.phone }}</p>
+
+<hr style="margin-block: 20px;" />
+
+<h3>Subscribe pelo async pipe</h3>
+
+<div *ngIf="(user$ | async) as user">
+  <p>{{ user.name }}</p>
+  <p>{{ user.email }}</p>
+  <p>{{ user.phone }}</p>
+</div>

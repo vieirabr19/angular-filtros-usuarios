@@ -1,0 +1,19 @@
+<div class="list-users">
+    <h3>Lista de usuários</h3>
+
+    <div>
+        <p *ngFor="let user of (users$ | async)">{{ user.name }}</p>
+    </div>
+
+    <h3>Lista de usuários com Promise</h3>
+
+    <div *ngIf="(usersPromise | async) as user; else carregando">{{ user.name }}</div>
+
+    <ng-template #carregando>
+        <div>CARREGANDO...</div>
+    </ng-template>
+
+    <h3>Lista de usuário com Promise por ID</h3>
+
+    <div *ngIf="(userPromiseForId | async) as user">{{ user.name }}</div>
+</div>

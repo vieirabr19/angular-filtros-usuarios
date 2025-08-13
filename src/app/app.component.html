@@ -1,0 +1,38 @@
+<div class="container">
+  <div>
+    <div>
+      <app-filter (filteredUsers)="onFilter($event)" />
+    </div>
+
+    <div>
+      <app-user-list
+        [usersList]="usersListFiltered"
+        (userSelected)="onUserSelected($event)"
+      />
+    </div>
+  </div>
+
+  <div>
+    <app-user-detail [user]="userSelected" />
+  </div>
+
+  <div style="display: flex; gap: 20px; flex-direction: column;">
+    <app-obs-com-objeto></app-obs-com-objeto>
+
+    <hr>
+    
+    <app-obs-com-array></app-obs-com-array>
+  </div>
+  
+  <!-- <app-card>
+    <ng-template #meuTemplate>
+      <app-meu-comp></app-meu-comp>
+    </ng-template>
+  </app-card>
+  
+  <br/><hr><br>
+  
+  <button type="button" #meuButton *ngFor="let btn of listButton" (click)="changeColor($event)">{{btn}}</button>    
+  <button type="button" (click)="resetButton()">Resetar botão</button>
+  <button type="button" (click)="removeButton()">Remover botão</button> -->
+</div>

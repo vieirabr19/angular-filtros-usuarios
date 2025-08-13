@@ -1,0 +1,28 @@
+<mat-list *ngIf="!(user | objectEmpty)">
+  <mat-list-item><strong>Detalhes do usuário</strong></mat-list-item>
+  <mat-divider></mat-divider>
+  <mat-list-item>Nenhum usuário selecionado.</mat-list-item>
+</mat-list>
+
+<mat-list *ngIf="user | objectEmpty">
+  <mat-list-item><strong>Detalhes do usuário</strong></mat-list-item>
+  <mat-divider></mat-divider>
+  <mat-list-item><strong>Nome:</strong> {{ user.nome }}</mat-list-item>
+  <mat-divider></mat-divider>
+  <mat-list-item><strong>E-mail:</strong> {{ user.email }}</mat-list-item>
+  <mat-divider></mat-divider>
+  <mat-list-item><strong>Telefone:</strong> {{ user.telefone | phone }}</mat-list-item>
+  <mat-divider></mat-divider>
+  <mat-list-item><strong>Endereço:</strong> {{ user.endereco | address }}</mat-list-item>
+  <mat-divider></mat-divider>
+  <mat-list-item>
+    <strong>Status: </strong> 
+    <mat-icon aria-hidden="false" aria-label="user icon" [fontIcon]="user.ativo | statusImage"></mat-icon> 
+    {{ user.ativo | status }}
+  </mat-list-item>
+  <mat-divider></mat-divider>
+  <mat-list-item><strong>Função:</strong> {{ user.funcao }}</mat-list-item>
+  <mat-divider></mat-divider>
+  <mat-list-item><strong>Data de cadastro:</strong> {{ user.dataCadastro | date | valueEmpty }}</mat-list-item>
+  <mat-divider></mat-divider>
+</mat-list>

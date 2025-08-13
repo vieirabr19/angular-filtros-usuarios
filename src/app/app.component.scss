@@ -1,0 +1,13 @@
+.container{
+  display: grid;
+  grid-template-columns: 1fr 500px;
+  gap: 30px;
+}
+
+button{
+  background-color: rgb(169, 238, 238);
+  padding: 5px;
+  border: 0;
+  margin-inline: 5px;
+  cursor: pointer;
+}
